@@ -14,6 +14,11 @@ class ReleaseTests(unittest.TestCase):
         build.build()
         archive = build.ROOT / "dist/project-takeover.zip"
         first = archive.read_bytes()
+        license_text = (build.ROOT / "LICENSE").read_text("utf-8")
+        for prompt in (build.EN, build.ZH):
+            packaged = (archive.parent / prompt.name).read_text("utf-8")
+            self.assertTrue(packaged.startswith(prompt.read_text("utf-8")))
+            self.assertIn(license_text, packaged)
         build.build()
         self.assertEqual(first, archive.read_bytes())
         with zipfile.ZipFile(archive) as z:

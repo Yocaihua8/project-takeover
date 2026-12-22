@@ -1,53 +1,46 @@
 # Project Takeover
 
-[简体中文](README.zh-CN.md) · [Download v1.0.0](https://github.com/Yocaihua8/project-takeover/releases/download/v1.0.0/project-takeover.zip) · [Standalone prompt](prompts/project-takeover.md) · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · [Standalone prompt](prompts/project-takeover.md) · [Examples](examples/README.md)
 
-A Codex skill for taking over an existing codebase. Ask the agent to recover the user contract, reproduce failures and verify a refactor against the original behavior. Use it when inheriting a project from another model or team.
-
-**What does “saved” mean?** If you edit a note while its previous version is being saved, a green check mark can hide lost text. Project Takeover asks the agent to replay the sequence, reopen the note and compare its actual contents. [Try this and two more examples](examples/README.md).
-
-## Start here
-
-Download the [skill ZIP](https://github.com/Yocaihua8/project-takeover/releases/download/v1.0.0/project-takeover.zip) and extract its `project-takeover` folder into `$CODEX_HOME/skills` (default `~/.codex/skills`). The resulting path should end in `skills/project-takeover/SKILL.md`. If a copy already exists, compare local changes before replacing it. For a fresh installation with Git, choose one command below.
-
-**PowerShell**
-
-```powershell
-$root = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
-git clone --depth 1 --branch v1.0.0 https://github.com/Yocaihua8/project-takeover.git (Join-Path $root 'skills/project-takeover')
-```
-
-**macOS / Linux**
-
-```sh
-git clone --depth 1 --branch v1.0.0 https://github.com/Yocaihua8/project-takeover.git "${CODEX_HOME:-$HOME/.codex}/skills/project-takeover"
-```
-
-Open a new Codex session in the target repository. The default mode edits local files. Start with an audit when you want findings first.
+Open your project in Codex and send the message below. **The default mode edits local files.** Choose audit only if you want findings first.
 
 ```text
-$project-takeover Audit only. Investigate data loss during saves.
-Show a minimal counterexample and leave the workspace unchanged.
+$project-takeover
 ```
 
-```text
-$project-takeover Take over this repository. Compare relevant GitHub projects,
-improve the architecture and core workflows, and verify the changes locally.
-Preserve public interfaces. Report evidence and unresolved risks in English.
-```
+## Seven ways to use it
 
-The modular instructions are in Chinese. Ask for output in your language. For an English-only workflow, give a coding agent the [English prompt](prompts/project-takeover.md). The [Chinese prompt](prompts/project-takeover.zh-CN.md) includes every reference inline. Both work as plain text in editors such as Cursor. Actual editing and testing require access to the project and suitable tools.
+Copy one message and add any scope limits or acceptance criteria.
 
-## Choose the scope
-
-| Request | Expected result |
+| Goal | Message to send |
 |---|---|
-| Full takeover | Baseline, peer research, implementation, regression checks and a review of the actual product |
-| Audit only | Ranked findings and reproducible counterexamples, with no writes to the original workspace |
-| Focus on one subsystem | Changes limited to that scope with checks at dependency boundaries |
-| Resume earlier work | Compare the handoff with current files, preserve local edits and recheck stale claims |
+| Full upgrade | `$project-takeover Take over this project. Compare relevant GitHub projects, improve the architecture and core workflows, then run and verify the result.` |
+| Audit only | `$project-takeover Audit only. Rank findings by impact, cite source locations and give minimal counterexamples. Leave the workspace untouched.` |
+| Architecture | `$project-takeover Remove duplicate state and redundant abstractions. Preserve public interfaces and test compatibility.` |
+| User experience | `$project-takeover Simplify the main user journeys. Exercise loading, failure, retry and recovery states.` |
+| Correctness | `$project-takeover Find implicit invariants. Prove them or show counterexamples, turn historical bugs into property tests and flag open questions.` |
+| Performance | `$project-takeover Challenge the core path to run 100 times faster. Compare identical workloads before and after and verify output quality.` |
+| Resume with a new model | `$project-takeover Pick up the previous model’s work. Check local changes and prior claims, rerun key tests and continue.` |
 
-No permission to publish, deploy or change production data is implied. For offline work, say “work offline.” The agent should identify research and tests it could not perform.
+## Example · From investigation to a verified fix
+
+A note looks saved, but reopening it loses the last edit. Start by isolating the failure.
+
+```text
+$project-takeover Audit only. Save B, then type C before the write finishes.
+When B completes, close and reopen the note. Compare the save indicator,
+close confirmation and actual stored text.
+```
+
+Then narrow the change to the behavior you observed.
+
+```text
+$project-takeover Fix only the save issue we reproduced. Keep typing enabled.
+Test consecutive saves, out-of-order completion and retry after failure.
+Report the before and after results.
+```
+
+Add “work offline” to prohibit network access. The default scope excludes pushes, releases and production writes. You can also give the [standalone prompt](prompts/project-takeover.md) to a coding agent with project access.
 
 ## How it works
 
@@ -78,4 +71,10 @@ The build checks local Markdown links and Chinese prompt consistency, then write
 
 ## Credits
 
-Inspired by [Lauren Tan’s four challenges](https://github.com/cursor/plugins/issues/1376) and [pstack](https://github.com/cursor/plugins/tree/main/pstack). This independent adaptation runs without that plugin. [Changes](CHANGELOG.md) · [MIT license](LICENSE)
+Inspired by [Lauren Tan’s four challenges](https://github.com/cursor/plugins/issues/1376) and [pstack](https://github.com/cursor/plugins/tree/main/pstack). This independent adaptation runs without that plugin. [Changes](CHANGELOG.md)
+
+## License
+
+This branch uses the source-available [MIT + NO CLAUDE license (MITNC-1.0)](LICENSE). Section 2 excludes Anthropic, its affiliates and systems such as Claude operating for their benefit. It covers prompts, code and documentation. Section 2(c) preserves independent users’ choice of tools for their own non-Anthropic purposes.
+
+[Community license source](https://github.com/the-shop/mitnc/tree/c60939f0d38bcd3368c16680de33d2cf96adb87a) · [Original MIT terms for v1.0.0](https://github.com/Yocaihua8/project-takeover/blob/v1.0.0/LICENSE)

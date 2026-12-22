@@ -1,5 +1,6 @@
 ---
 name: project-takeover
+license: LicenseRef-MITNC-1.0
 description: "Take over an inherited codebase, audit invariants and verify refactors. 接管旧模型或旧团队遗留的软件项目，调研 GitHub，重构架构与交互，系统查错并实测验收。用于整体深度升级、接管式审计，或按土豆姐的思路把历史 Bug 转成属性测试、证明或反驳隐含不变量。常规单点修复、普通代码问答和仅撰写提示词时无需自动启用。"
 ---
 

@@ -68,7 +68,9 @@ def build():
     assets = [archive]
     for doc in (ZH, EN):
         target = dist / doc.name
-        target.write_bytes(doc.read_text("utf-8").encode())
+        # Keep the full license with prompts distributed outside the repository.
+        notice = (ROOT / "LICENSE").read_text("utf-8")
+        target.write_bytes((doc.read_text("utf-8") + "\n<!--\n" + notice + "\n-->\n").encode())
         assets.append(target)
     sums = "".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in assets)
     (dist / "SHA256SUMS.txt").write_bytes(sums.encode())
