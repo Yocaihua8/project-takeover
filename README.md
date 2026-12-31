@@ -1,8 +1,35 @@
 # Project Takeover
 
-[简体中文](README.zh-CN.md) · [Standalone prompt](prompts/project-takeover.md) · [Examples](examples/README.md)
+[简体中文](README.zh-CN.md) · [v1.1.0 release](https://github.com/Yocaihua8/project-takeover/releases/tag/v1.1.0) · [Examples](examples/README.md)
 
-Open your project in Codex and send the message below. **The default mode edits local files.** Choose audit only if you want findings first.
+Project Takeover helps a new model pick up existing work, verify prior claims and improve the deliverable. Use it for market research, business processes, reports, courses, software or projects that combine them.
+
+| Get v1.1.0 | When to use it |
+|---|---|
+| [Codex Skill ZIP](https://github.com/Yocaihua8/project-takeover/releases/download/v1.1.0/project-takeover.zip) | Install once and invoke it in different projects. |
+| [Full English prompt](https://github.com/Yocaihua8/project-takeover/releases/download/v1.1.0/project-takeover.md) · [完整中文 Prompt](https://github.com/Yocaihua8/project-takeover/releases/download/v1.1.0/project-takeover.zh-CN.md) | Attach or paste one file into a chat. No installation required. |
+| [SHA-256 checksums](https://github.com/Yocaihua8/project-takeover/releases/download/v1.1.0/SHA256SUMS.txt) | Verify the three downloads. |
+
+## Use the full prompt without installing a Skill
+
+1. Choose [English](prompts/project-takeover.md) or [Simplified Chinese](prompts/project-takeover.zh-CN.md). Download the matching Markdown file above, or open the repository copy and copy its entire raw text.
+2. Start a chat with the model you want to use. Attach the file or paste its full contents. Provide the actual source materials or open the target workspace. A prompt alone gives the model no access to your files.
+3. Add a brief like the one below **in the same message**. Name the target, what may change and what would count as success. You can omit `$project-takeover` in this mode.
+
+```text
+Follow the attached Project Takeover prompt. Use the channel report and sales table I supplied.
+We can pilot one channel. Recalculate contribution after refunds and acquisition costs.
+Return a revised comparison table and a recommendation with the threshold that would change it.
+Work offline, preserve the originals and flag any missing figures.
+```
+
+**For a read-only review**, say “Audit only. Leave all files unchanged. Return ranked findings with evidence.” For a handoff, include prior decisions, open issues and the current version. If the model cannot run tests or edit files, ask for replacement text or a patch and explicit verification steps.
+
+## Install or update the Codex Skill
+
+Extract the ZIP into `~/.codex/skills/` (or `$CODEX_HOME/skills/` if configured). Confirm the path ends in `project-takeover/SKILL.md`, with `agents/` and `references/` alongside it. When upgrading, preserve local edits and replace the previous package as a unit. Avoid nesting a second `project-takeover` folder.
+
+Open the target project in a new Codex chat. **Full takeover can edit local deliverables by default.** Use this message when the target is clear.
 
 ```text
 $project-takeover

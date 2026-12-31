@@ -1,8 +1,35 @@
 # Project Takeover · 项目接管与深度改进
 
-[English](README.md) · [完整中文提示词](prompts/project-takeover.zh-CN.md) · [案例](examples/README.md)
+[English](README.md) · [v1.1.0 发布页](https://github.com/Yocaihua8/project-takeover/releases/tag/v1.1.0) · [案例](examples/README.md)
 
-在 Codex 中打开目标项目，发送下面这条消息即可开始。**默认改进实际交付物，只有软件任务才涉及代码**。如果只想看问题，选表格里的只读审计。
+把已有项目交给新模型，先核对上一轮结论，再改进实际成果。通用版适用于市场调研、业务流程、数据报告、课程、软件及混合项目。
+
+| 下载 v1.1.0 | 适用场景 |
+|---|---|
+| [Codex Skill 压缩包](https://github.com/Yocaihua8/project-takeover/releases/download/v1.1.0/project-takeover.zip) | 本机安装一次，在不同项目里反复调用。 |
+| [完整中文 Prompt](https://github.com/Yocaihua8/project-takeover/releases/download/v1.1.0/project-takeover.zh-CN.md) · [Full English prompt](https://github.com/Yocaihua8/project-takeover/releases/download/v1.1.0/project-takeover.md) | 选一个文件上传或粘贴给新模型，无需安装。 |
+| [SHA-256 校验值](https://github.com/Yocaihua8/project-takeover/releases/download/v1.1.0/SHA256SUMS.txt) | 校验上面三个下载文件。 |
+
+## 直接使用完整 Prompt，无需安装 Skill
+
+1. 选[中文版](prompts/project-takeover.zh-CN.md)或[英文版](prompts/project-takeover.md)。从上表下载对应的 Markdown 文件，也可以打开仓库里的文件，选择 Raw 后复制全文。
+2. 在新模型的对话中上传文件或粘贴全文，同时附上实际材料，或打开目标工作区。只发提示词不会让模型获得本地文件访问权限。
+3. **在同一条消息里**补充要接管什么、允许改哪些内容、如何验收。可以直接改用下面的例子。此方式无需输入 `$project-takeover`。
+
+```text
+按附件中的完整 Prompt 执行。请接管我提供的渠道调研报告和销售明细。
+下季度只能试一个渠道。请扣除退款和获客成本，重新计算各渠道的实际贡献。
+交付修订后的对比表和推荐结论，说明成本变化到什么程度会改变推荐。
+禁止联网，保留原件，缺失的数字请明确标出。
+```
+
+**只想先看问题**，加上“只读审计，不修改任何文件。按影响列出问题和证据”。换模型续做时，附上已确认的决定、遗留问题和当前版本。模型无法运行测试或直接修改文件时，可要求交付可替换的正文或补丁，并列出待验证步骤。
+
+## 安装或升级 Codex Skill
+
+将 ZIP 解压到 `~/.codex/skills/`，自定义了 `CODEX_HOME` 时使用其下的 `skills/`。确认路径以 `project-takeover/SKILL.md` 结尾，旁边有 `agents/` 和 `references/`。升级前保留自己的修改，再整体替换旧版文件夹，避免多套一层同名目录。
+
+在 Codex 中打开目标项目并新建对话。**完整接管默认可以修改本地交付物**。目标明确时，直接发送下面这条消息。
 
 ```text
 $project-takeover
