@@ -1,5 +1,13 @@
 # Changelog · 版本记录
 
+## Unreleased · 未发布
+
+- Route work by the requested target and scope. Check concurrent edits, shared installations and actual skill behavior.
+- Keep module conditions in standalone prompts. Validate sources and compare installed bundles without rebuilding.
+- Verify the import and save examples against independent state transitions.
+
+按目标与授权选择工作方式，核对并行改动与共享安装。独立提示词保留模块适用条件，支持只读校验和安装内容比对。导入与保存案例增加状态变化回归。
+
 ## v1.0.1 · 2026-12-22
 
 - Lead both guides with seven copyable workflows and an audit-to-fix example.

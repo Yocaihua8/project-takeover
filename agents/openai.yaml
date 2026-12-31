@@ -1,4 +1,4 @@
 interface:
-  display_name: "旧项目接管与深度重构"
-  short_description: "对照 GitHub 重构架构与交互，把历史 Bug 变成属性测试，验证隐含不变量"
-  default_prompt: "用 $project-takeover 全面接管当前项目，调研 GitHub 同类实现，按土豆姐的四个挑战改进架构、交互与性能，证明或反驳关键不变量，完成本地验收。"
+  display_name: "项目接管与深度改进"
+  short_description: "接管市场调研、业务功能、运营流程、内容或软件项目，验证关键假设并改进交付物"
+  default_prompt: "用 $project-takeover 接管当前项目，先判断成果要支持什么决策或任务，再找出最影响结果的问题，直接改进并验证。"

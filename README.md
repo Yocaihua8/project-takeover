@@ -8,7 +8,17 @@ Open your project in Codex and send the message below. **The default mode edits 
 $project-takeover
 ```
 
-## Seven ways to use it
+## Research and business examples
+
+```text
+$project-takeover Reassess our channel research. We can pilot one channel. Recompute contribution, challenge the recommendation and revise the memo and comparison table.
+```
+
+```text
+$project-takeover Improve this returns process. Trace missed handoffs and duplicate claims, revise the rules and replay exceptions. Leave software unchanged.
+```
+
+## Seven software use cases
 
 Copy one message and add any scope limits or acceptance criteria.
 
@@ -44,11 +54,13 @@ Add “work offline” to prohibit network access. The default scope excludes pu
 
 ## How it works
 
-[SKILL.md](SKILL.md) routes work to six focused guides.
+[SKILL.md](SKILL.md) routes work to eight focused guides.
 
 | Guide | Question |
 |---|---|
-| [Research](references/research.md) | Which peer implementation solves the same constraint, and what did it cost? |
+| [Market research](references/market.md) | Which evidence would change the decision? |
+| [Business workflows and deliverables](references/outcomes.md) | Can the intended recipient complete the task and recover from failure? |
+| [Software research](references/research.md) | Which peer implementation solves the same constraint, and what did it cost? |
 | [Correctness](references/correctness.md) | Which reachable sequence breaks the rule? What has actually been proved? |
 | [Experience](references/experience.md) | Which step can disappear without losing user control? |
 | [Architecture](references/architecture.md) | Who owns each state transition, including failed migrations? |
@@ -62,12 +74,13 @@ Try a 100× performance target, challenge half the production code, generalize p
 With Python 3.10+ and no third-party packages, run the following at the repository root.
 
 ```sh
+python scripts/build.py --check
 python scripts/build.py
 python -m unittest discover -s tests -v
 python examples/replay.py
 ```
 
-The build checks local Markdown links and Chinese prompt consistency, then writes the installable ZIP, both prompts and SHA-256 sums to `dist/`. After changing the skill or its guides, run `python scripts/build.py --write` and review the independently authored English edition. CI tests packaging and examples. It does not evaluate live model behavior.
+`--check` validates the source and prompts without writing. Use `python scripts/build.py --installed <skill-directory>` to compare an installed skill with the packaged files, including through a shared directory link. The default build writes the installable ZIP, both prompts and SHA-256 sums to `dist/`. Supply `--output-dir` to build elsewhere. Put each guide link on its own line and keep any conditions on separate lines. After changing the skill or its guides, run `python scripts/build.py --write` and review the independently authored English edition. CI tests packaging and examples. It does not evaluate live model behavior.
 
 ## Credits
 
